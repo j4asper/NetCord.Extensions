@@ -10,12 +10,12 @@
         <NoWarn>$(NoWarn);NU5104;1591</NoWarn>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-        <RepositoryUrl>https://github.com/J4asper/NetCord.Extensions</RepositoryUrl>
-        <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <Authors>Jasper Christiansen</Authors>
         <PackageId>$(RootNamespace)</PackageId>
         <Description>Useful extension methods for the NetCord NuGet package.</Description>
-        <PackageProjectUrl>https://github.com/j4asper/NetCord.Extensions</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/J4asper/NetCord.Extensions</RepositoryUrl>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>bot;discord;discord-api</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
