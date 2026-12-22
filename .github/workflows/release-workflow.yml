@@ -36,5 +36,4 @@ jobs:
 
       - name: NuGet push
         run: |
-          dotnet nuget push DMR.NET.${{ github.ref_name }}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
-          dotnet nuget push DMR.NET.Entities.${{ github.ref_name }}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+          dotnet nuget push NetCord.Extensions.${{ github.ref_name }}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
