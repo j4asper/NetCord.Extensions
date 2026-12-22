@@ -1,1 +1,60 @@
-# NetCord.Extensions
+# J4asper.NetCord.Extensions
+
+Small quality-of-life extensions for [NetCord](https://netcord.dev), the .NET library for Discord.
+
+## Installation
+
+```bash
+dotnet add package J4asper.NetCord.Extensions
+```
+
+## What you get
+
+### `...OrDefaultAsync`: fetch without try/catch
+
+Variants of NetCord's `Get...Async` methods that return `null` when Discord responds with 404 Not Found.
+Available on `RestClient`, `RestGuild`, `User`, `GuildUser` and `CurrentUser`.
+
+```csharp
+var member = await restClient.GetGuildUserOrDefaultAsync(guildId, userId);
+
+if (member is null)
+{
+    // Not found
+}
+```
+
+Pass `throwOnNotFound: true` to get the exception instead.
+
+### `...IfExistsAsync`: delete without try/catch
+
+Variants of the `Delete...Async` methods on `RestClient` and `RestGuild`.
+They return `true` if the request succeeded and `false` on 404 Not Found.
+
+```csharp
+bool deleted = await restClient.DeleteMessageIfExistsAsync(channelId, messageId);
+```
+
+Other errors, such as missing permissions or rate limits, are still thrown by both kinds of methods.
+
+### Helpers
+
+```csharp
+// Create a webhook client from a webhook URL (throws FormatException if invalid)
+var webhook = WebhookClient.FromUrl("https://discord.com/api/webhooks/{id}/{token}");
+
+// Get the "jump to message" link
+var url = message.GetJumpUrl(guildId);
+```
+
+### Error codes
+
+`DiscordErrorCodes` contains named constants for Discord's
+[JSON error codes](https://docs.discord.com/developers/topics/opcodes-and-status-codes#json).
+
+```csharp
+catch (RestException e) when (e.Error?.Code == DiscordErrorCodes.UnknownMessage)
+{
+    // ...
+}
+```
