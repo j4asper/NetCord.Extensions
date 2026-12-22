@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <RootNamespace>J4asper.$(MSBuildProjectName)</RootNamespace>
+        <AssemblyName>$(RootNamespace)</AssemblyName>
+
+        <Authors>Jasper Christiansen</Authors>
+        <PackageId>$(RootNamespace)</PackageId>
+        <Description>Useful extension methods for the NetCord NuGet package.</Description>
+        <PackageProjectUrl>https://github.com/j4asper/NetCord.Extensions</PackageProjectUrl>
+        <PackageTags>bot;discord;discord-api</PackageTags>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="NetCord" Version="1.0.0-beta.32" />
+    </ItemGroup>
+
+</Project>
