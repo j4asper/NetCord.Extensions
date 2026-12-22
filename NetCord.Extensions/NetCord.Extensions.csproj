@@ -8,7 +8,10 @@
         <RootNamespace>J4asper.$(MSBuildProjectName)</RootNamespace>
         <AssemblyName>$(RootNamespace)</AssemblyName>
         <NoWarn>$(NoWarn);NU5104</NoWarn>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
+        <RepositoryUrl>https://github.com/J4asper/NetCord.Extensions</RepositoryUrl>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <Authors>Jasper Christiansen</Authors>
         <PackageId>$(RootNamespace)</PackageId>
         <Description>Useful extension methods for the NetCord NuGet package.</Description>
