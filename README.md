@@ -13,7 +13,7 @@ dotnet add package J4asper.NetCord.Extensions
 ### `...OrDefaultAsync`: fetch without try/catch
 
 Variants of NetCord's `Get...Async` methods that return `null` when Discord responds with 404 Not Found.
-Available on `RestClient`, `RestGuild`, `User`, `GuildUser` and `CurrentUser`.
+Available on `RestClient`, `RestGuild`, `User`, `GuildUser`, `CurrentUser` and `WebhookClient`.
 
 ```csharp
 var member = await restClient.GetGuildUserOrDefaultAsync(guildId, userId);
@@ -28,11 +28,14 @@ Pass `throwOnNotFound: true` to get the exception instead.
 
 ### `...IfExistsAsync`: delete without try/catch
 
-Variants of the `Delete...Async` methods on `RestClient` and `RestGuild`.
+Variants of the `Delete...Async` methods on `RestClient`, `RestGuild` and `WebhookClient`.
 They return `true` if the request succeeded and `false` on 404 Not Found.
 
 ```csharp
 bool deleted = await restClient.DeleteMessageIfExistsAsync(channelId, messageId);
+
+// Delete a webhook using only its URL
+await WebhookClient.FromUrl(webhookUrl).DeleteIfExistsAsync();
 ```
 
 Other errors, such as missing permissions or rate limits, are still thrown by both kinds of methods.
