@@ -47,6 +47,14 @@ var webhook = WebhookClient.FromUrl("https://discord.com/api/webhooks/{id}/{toke
 var url = message.GetJumpUrl(guildId);
 ```
 
+```csharp
+// Send a DM. Returns false if Discord does not allow messaging the user
+bool sent = await user.TrySendDMAsync(new MessageProperties { Content = "Hello!" });
+
+// Avatar URL, falling back to the default avatar. For a GuildUser the server avatar comes first
+var avatarUrl = user.GetDisplayAvatarUrl();
+```
+
 ### Error codes
 
 `DiscordErrorCodes` contains named constants for Discord's
