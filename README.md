@@ -58,6 +58,16 @@ bool sent = await user.TrySendDMAsync(new MessageProperties { Content = "Hello!"
 var avatarUrl = user.GetDisplayAvatarUrl();
 ```
 
+### Component limits
+
+`DiscordComponentLimits` contains Discord's
+[component limits](https://docs.discord.com/developers/components/reference), grouped by component.
+
+```csharp
+if (title.Length > DiscordComponentLimits.Modal.TitleMaxLength)
+    title = title[..DiscordComponentLimits.Modal.TitleMaxLength];
+```
+
 ### Error codes
 
 `DiscordErrorCodes` contains named constants for Discord's
